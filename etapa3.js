@@ -1069,7 +1069,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   setTimeout(() => {
     const splash = document.getElementById("splash-screen");
     if (splash) splash.style.display = "none";
-  }, 6000); 
+  }, 8000); 
 
   // 2. Default a modo básico
   document.body.classList.add("modo-basico");

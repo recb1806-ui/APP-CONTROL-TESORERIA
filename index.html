@@ -16,13 +16,25 @@
 
   <!-- Web App Manifest e Íconos Instalables -->
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./logo-anc.svg" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" href="./logo-anc-app.png" />
+  <link rel="apple-touch-icon" href="./logo-anc-app.png" />
 
   <!-- Hoja de Estilos Institucional Cálida -->
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+
+  <!-- =====================================================================================
+       ANIMACIÓN SPLASH SCREEN DE INICIO
+       ===================================================================================== -->
+  <div id="splash-screen">
+    <div class="splash-logo" style="background:#FFFFFF; padding:24px 32px; border-radius:28px; box-shadow:0 12px 30px rgba(0,0,0,0.25);">
+      <img src="./LOGO ANC.png" alt="Logo Autoridad Nacional de Control" style="width: 100%; max-width: 280px; display: block;" />
+    </div>
+    <div class="splash-motto">
+      ¡Fomentamos una cultura de integridad en la función fiscal!
+    </div>
+  </div>
 
   <!-- =====================================================================================
        1. CABECERA SUPERIOR CÁLIDA ÁMBAR / DORADO CON BARRA INTEGRADA "MI PERFIL"
@@ -41,6 +53,9 @@
 
       <!-- Botones cuadrados suaves de acceso rápido y conmutador PC/Móvil en la esquina superior derecha -->
       <div class="header-Quick-actions">
+        <button type="button" class="btn-toggle-vista-pc" id="btn-toggle-modo-basico" title="Alternar Modo Básico / Avanzado" onclick="window.alternarModoBasico()">
+          🔓 Modo Básico
+        </button>
         <button type="button" class="btn-toggle-vista-pc" id="btn-toggle-vista-pc" title="Cambiar entre Diseño Web de Escritorio y Vista Celular" onclick="alternarModoVistaPCMovil()">
           📱 Modo Móvil
         </button>
@@ -50,7 +65,7 @@
             <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" />
           </svg>
         </button>
-        <button type="button" class="btn-header-square" id="btn-top-caja" title="Registrar Gasto Rápido de Despacho" onclick="abrirModalGastoRapido()">
+        <button type="button" class="btn-header-square oculto-en-basico" id="btn-top-caja" title="Registrar Gasto Rápido de Despacho" onclick="abrirModalGastoRapido()">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
             <path fill-rule="evenodd" d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.5 15a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 7.5 15Zm.75 2.25a.75.75 0 0 0 0 1.5H12a.75.75 0 0 0 0-1.5H8.25Z" clip-rule="evenodd" />
             <path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" />
@@ -111,23 +126,23 @@
         <button type="button" class="drawer-nav-item" data-target="rendicion-viaticos" onclick="navegarVista('rendicion-viaticos')">
           📑 Rendir mis Gastos de Viaje
         </button>
-        <button type="button" class="drawer-nav-item" data-target="caja-chica" onclick="navegarVista('caja-chica')">
+        <button type="button" class="drawer-nav-item oculto-en-basico" data-target="caja-chica" onclick="navegarVista('caja-chica')">
           🧾 Gastos Urgentes (Caja Chica)
         </button>
-        <button type="button" class="drawer-nav-item" data-target="evaluador" onclick="navegarVista('evaluador')">
+        <button type="button" class="drawer-nav-item oculto-en-basico" data-target="evaluador" onclick="navegarVista('evaluador')">
           💡 ¿Qué Gastos Puedo Cubrir?
         </button>
-        <button type="button" class="drawer-nav-item" data-target="arqueo-caja" onclick="navegarVista('arqueo-caja')">
+        <button type="button" class="drawer-nav-item oculto-en-basico" data-target="arqueo-caja" onclick="navegarVista('arqueo-caja')">
           🔍 Cuadre y Arqueo de Caja
         </button>
-        <button type="button" class="drawer-nav-item" data-target="admin" onclick="navegarVista('admin')">
+        <button type="button" class="drawer-nav-item oculto-en-basico" data-target="admin" onclick="navegarVista('admin')">
           📊 Panel de Gestión y Consolidado
         </button>
       </div>
     </div>
 
     <!-- ACORDEÓN 2: GUÍAS RÁPIDAS Y TARIFAS -->
-    <div class="drawer-accordion" id="acc-config">
+    <div class="drawer-accordion oculto-en-basico" id="acc-config">
       <button type="button" class="drawer-accordion-header" onclick="toggleAccordion('acc-config')">
         <span>2. TARIFAS Y PARÁMETROS</span>
         <span>▶</span>
@@ -143,7 +158,7 @@
     </div>
 
     <!-- ACORDEÓN 3: MI PERFIL Y DESPACHO -->
-    <div class="drawer-accordion" id="acc-usuarios">
+    <div class="drawer-accordion oculto-en-basico" id="acc-usuarios">
       <button type="button" class="drawer-accordion-header" onclick="toggleAccordion('acc-usuarios')">
         <span>3. MI PERFIL Y DESPACHO</span>
         <span>▶</span>
@@ -217,7 +232,7 @@
         </article>
 
         <!-- Tarjeta 3 (Celeste Cielo Suave): Gastos Urgentes de Despacho (Caja Chica) -->
-        <article class="home-action-card card-sky" onclick="navegarVista('caja-chica')">
+        <article class="home-action-card card-sky oculto-en-basico" onclick="navegarVista('caja-chica')">
           <span class="card-badge-pill">Atención rápida</span>
           <div class="card-icon-box">🧾</div>
           <h3 class="card-title">Gastos Urgentes de Despacho (Caja Chica)</h3>
@@ -225,7 +240,7 @@
         </article>
 
         <!-- Tarjeta 4 (Rosa Coral Suave): ¿Qué Gastos Puedo Cubrir? -->
-        <article class="home-action-card card-coral" onclick="navegarVista('evaluador')">
+        <article class="home-action-card card-coral oculto-en-basico" onclick="navegarVista('evaluador')">
           <span class="card-badge-pill">Guía práctica</span>
           <div class="card-icon-box">💡</div>
           <h3 class="card-title">¿Qué Gastos Puedo Cubrir?</h3>
@@ -233,7 +248,7 @@
         </article>
 
         <!-- Tarjeta 5 (Lavanda Suave): Cuadre y Arqueo de Caja -->
-        <article class="home-action-card card-lavender" onclick="navegarVista('arqueo-caja')">
+        <article class="home-action-card card-lavender oculto-en-basico" onclick="navegarVista('arqueo-caja')">
           <span class="card-badge-pill">Verificación</span>
           <div class="card-icon-box">🔍</div>
           <h3 class="card-title">Cuadre y Arqueo de Caja</h3>
@@ -241,7 +256,7 @@
         </article>
 
         <!-- Tarjeta 6 (Perla Suave): Panel de Gestión y Consolidado -->
-        <article class="home-action-card card-pearl" onclick="navegarVista('admin')">
+        <article class="home-action-card card-pearl oculto-en-basico" onclick="navegarVista('admin')">
           <span class="card-badge-pill">Solo Autorizados</span>
           <div class="card-icon-box">📊</div>
           <h3 class="card-title">Panel de Gestión y Consolidado</h3>
@@ -364,6 +379,17 @@
       }
       window.actualizarTextoBotonVistaPCMovil();
     })();
+    
+    // =================================================================================
+    // CONMUTADOR MODO BÁSICO / AVANZADO (OCULTAR OPCIONES)
+    // =================================================================================
+    window.alternarModoBasico = function() {
+      const activado = document.body.classList.toggle("modo-basico");
+      const btn = document.getElementById("btn-toggle-modo-basico");
+      if (btn) {
+        btn.innerHTML = activado ? "🔒 Modo Avanzado" : "🔓 Modo Básico";
+      }
+    };
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();

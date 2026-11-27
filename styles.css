@@ -8,6 +8,7 @@
    ========================================================================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap');
 
 :root {
   /* Paleta Cálida y Amigable ANC-MP */
@@ -1726,5 +1727,105 @@ div[style*="grid-template-columns"] > div {
     width: 100% !important;
     max-width: 100% !important;
     padding: 0 !important;
+  }
+}
+
+/* =========================================================================================
+   8. ANIMACIÓN SPLASH SCREEN (INICIO DE LA APP)
+   ========================================================================================= */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--anc-navy); /* Fondo azul oscuro elegante */
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* El splash se desvanecerá y ocultará después de 3.5 segundos */
+  animation: fadeOutSplash 0.6s ease-in-out 3s forwards;
+}
+
+.splash-logo {
+  width: 220px;
+  max-width: 80%;
+  height: auto;
+  opacity: 0;
+  transform: scale(0.85);
+  animation: buildLogo 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s forwards;
+}
+
+.splash-motto {
+  margin-top: 24px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 0 20px;
+  opacity: 0;
+  filter: blur(5px);
+  animation: writeMotto 1.5s ease-out 1s forwards;
+}
+
+@keyframes buildLogo {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes writeMotto {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOutSplash {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* =========================================================================================
+   9. MODO BÁSICO / AVANZADO (OCULTAMIENTO DE OPCIONES)
+   ========================================================================================= */
+body.modo-basico .oculto-en-basico {
+  display: none !important;
+}
+
+/* =========================================================================================
+   10. CORRECCIÓN DE BOTONES DISTORSIONADOS (RENDICIÓN ANEXO 04)
+   ========================================================================================= */
+@media (max-width: 480px) {
+  /* Apuntamos al contenedor padre de los botones usando :has() */
+  div:has(> #btn-principal-agregar-comprobante) {
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  /* Ajustes específicos para los botones para que no se distorsionen */
+  #btn-principal-agregar-comprobante,
+  #btn-guardar-y-otra-foto {
+    width: 100% !important;
+    white-space: normal !important;
+    height: auto !important;
+    padding: 12px !important;
   }
 }

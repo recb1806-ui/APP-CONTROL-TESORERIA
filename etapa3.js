@@ -405,6 +405,64 @@ if (typeof window.alternarModoVistaPCMovil !== "function") {
 }
 
 // =========================================================================================
+// MODO BÁSICO Y BORRADO SEGURO
+// =========================================================================================
+
+window.alternarModoBasico = function() {
+  const body = document.body;
+  const btn = document.getElementById("btn-toggle-modo-basico");
+  
+  if (body.classList.contains("modo-basico")) {
+    const pass = prompt("🔐 Ingrese la contraseña para Modo Avanzado:");
+    if (pass === "admin") {
+      body.classList.remove("modo-basico");
+      if (btn) btn.innerHTML = "🔒 Modo Avanzado";
+      window.ANC_STATE.perfilActivo.rol_sistema = "ADMINISTRADOR";
+      guardarEstadoEnLocalStorage();
+      actualizarCabeceraYMenu();
+      alert("✅ Modo Avanzado activado.");
+    } else {
+      alert("❌ Contraseña incorrecta. Se mantiene el Modo Básico.");
+    }
+  } else {
+    body.classList.add("modo-basico");
+    if (btn) btn.innerHTML = "🔓 Modo Básico";
+    window.ANC_STATE.perfilActivo.rol_sistema = "OPERADOR";
+    guardarEstadoEnLocalStorage();
+    actualizarCabeceraYMenu();
+    alert("✅ Modo Básico activado.");
+  }
+};
+
+window.ejecutarBorradoSeguro = async function() {
+  const pass = prompt("⚠️ ACCIÓN DESTRUCTIVA. Ingrese la clave de Administrador para borrar TODAS las transacciones:");
+  if (pass === "admin") {
+    try {
+      if (window.SupabaseANC) {
+        await window.SupabaseANC.request("anc_viaticos_comisionados", "DELETE", "id=gt.0");
+        await window.SupabaseANC.request("anc_gastos_caja_encargos", "DELETE", "id=gt.0");
+        await window.SupabaseANC.request("anc_caja_movimientos_fondo", "DELETE", "id=gt.0");
+      }
+      
+      localStorage.removeItem("anc_viaticos_local_v1");
+      localStorage.removeItem("anc_viaticos_rendidos_v1");
+      localStorage.removeItem("anc_caja_movimientos_fondo_v1");
+      localStorage.removeItem("anc_gastos_caja_local_v1");
+      localStorage.removeItem("anc_arqueo_vales_prov_v1");
+      localStorage.removeItem("anc_viaticos_hab_v1");
+      
+      alert("✅ Transacciones borradas exitosamente.");
+      location.reload();
+    } catch (err) {
+      console.error(err);
+      alert("❌ Hubo un error al borrar las transacciones.");
+    }
+  } else {
+    alert("❌ Contraseña incorrecta. Operación cancelada.");
+  }
+};
+
+// =========================================================================================
 // CONTROL DEL FONDO ÚNICO DE CAJA CHICA SEDE CENTRAL: APERTURA INICIAL Y REPOSICIONES
 // Enlazado a la tabla anc_caja_movimientos_fondo de Supabase
 // =========================================================================================
@@ -1007,6 +1065,29 @@ window.registrarReposicionProgresivaCajaChica = async function(prefijoId = "cfg"
 // INICIALIZACIÓN AL CARGAR LA PWA
 // =========================================================================================
 document.addEventListener("DOMContentLoaded", async () => {
+  // 1. Lógica Splash Screen
+  setTimeout(() => {
+    const splash = document.getElementById("splash-screen");
+    if (splash) splash.style.display = "none";
+  }, 3500);
+
+  // 2. Default a modo básico
+  document.body.classList.add("modo-basico");
+  
+  // 3. Botón Borrado Seguro en Menú Lateral
+  const drawer = document.getElementById("app-drawer");
+  if (drawer && !document.getElementById("btn-borrado-seguro")) {
+    const divDelete = document.createElement("div");
+    divDelete.className = "oculto-en-basico";
+    divDelete.style.marginTop = "10px";
+    divDelete.innerHTML = `
+      <button type="button" id="btn-borrado-seguro" onclick="ejecutarBorradoSeguro()" style="width: calc(100% - 24px); margin: 0 12px 12px 12px; background:#FFF5F6; color:#9F1239; border:1.5px solid #FECDD3; border-radius:12px; padding:10px; font-size:0.8rem; font-weight:800; cursor:pointer; box-shadow:0 3px 10px rgba(159,18,57,0.2);">
+        ⚠️ Borrar datos de transacciones
+      </button>
+    `;
+    drawer.insertBefore(divDelete, drawer.lastElementChild);
+  }
+
   aplicarParcheVisualInstitucionalANC();
   window.asegurarCargaServidoresANC();
   cargarPerfilDesdeLocalStorage();

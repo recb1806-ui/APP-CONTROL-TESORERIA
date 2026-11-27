@@ -911,7 +911,8 @@ function renderizarModuloRendicionViaticos() {
         </div>
       </div>
 
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+      <!-- BOTONES ENVUELTOS EN DIV PARA FLEX-DIRECTION: COLUMN -->
+      <div class="contenedor-botones-rendicion" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
         <button type="button" id="btn-principal-agregar-comprobante" ${attrDisabled} onclick="agregarComprobanteRendicionViatico(false)" style="flex:1; min-width:210px; background:#10B981; color:#FFFFFF; border:none; border-radius:12px; padding:11px; font-size:0.84rem; font-weight:800; cursor:pointer; box-shadow:0 3px 10px rgba(16,185,129,0.2);">
           + Añadir Comprobante a la Rendición
         </button>

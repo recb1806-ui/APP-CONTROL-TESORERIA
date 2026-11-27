@@ -1065,15 +1065,15 @@ window.registrarReposicionProgresivaCajaChica = async function(prefijoId = "cfg"
 // INICIALIZACIÓN AL CARGAR LA PWA
 // =========================================================================================
 document.addEventListener("DOMContentLoaded", async () => {
-  // 1. Lógica Splash Screen
+  // 1. Lógica Splash Screen (Sincronizado a 6 segundos para el video MP4)
   setTimeout(() => {
     const splash = document.getElementById("splash-screen");
     if (splash) splash.style.display = "none";
-  }, 3500);
+  }, 6000); 
 
   // 2. Default a modo básico
   document.body.classList.add("modo-basico");
-  
+    
   // 3. Botón Borrado Seguro en Menú Lateral
   const drawer = document.getElementById("app-drawer");
   if (drawer && !document.getElementById("btn-borrado-seguro")) {
@@ -1082,7 +1082,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     divDelete.style.marginTop = "10px";
     divDelete.innerHTML = `
       <button type="button" id="btn-borrado-seguro" onclick="ejecutarBorradoSeguro()" style="width: calc(100% - 24px); margin: 0 12px 12px 12px; background:#FFF5F6; color:#9F1239; border:1.5px solid #FECDD3; border-radius:12px; padding:10px; font-size:0.8rem; font-weight:800; cursor:pointer; box-shadow:0 3px 10px rgba(159,18,57,0.2);">
-        ⚠️ Borrar datos de transacciones
+        ⚠️ Borrar datos y transacciones
       </button>
     `;
     drawer.insertBefore(divDelete, drawer.lastElementChild);

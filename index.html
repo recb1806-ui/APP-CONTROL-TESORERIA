@@ -13,27 +13,34 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tipografía para el Lema Inclinado en el Splash Screen -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
 
-  <!-- Web App Manifest e Íconos Instalables -->
+  <!-- Web App Manifest e Íconos Instalables (Nuevos Íconos) -->
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./logo-anc-app.png" />
-  <link rel="apple-touch-icon" href="./logo-anc-app.png" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
 
   <!-- Hoja de Estilos Institucional Cálida -->
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
+<body class="modo-basico">
 
   <!-- =====================================================================================
-       ANIMACIÓN SPLASH SCREEN DE INICIO
+       ANIMACIÓN SPLASH SCREEN DE INICIO (CONSTRUCCIÓN DE LOGO + FRASE INCLINADA)
+       ===================================================================================== -->
+  <!-- =====================================================================================
+       ANIMACIÓN SPLASH SCREEN DE INICIO (VIDEO PROFESIONAL MP4)
        ===================================================================================== -->
   <div id="splash-screen">
-    <div class="splash-logo" style="background:#FFFFFF; padding:24px 32px; border-radius:28px; box-shadow:0 12px 30px rgba(0,0,0,0.25);">
-      <img src="./LOGO ANC.png" alt="Logo Autoridad Nacional de Control" style="width: 100%; max-width: 280px; display: block;" />
-    </div>
-    <div class="splash-motto">
-      ¡Fomentamos una cultura de integridad en la función fiscal!
-    </div>
+    <video 
+      src="./intro-anc.mp4" 
+      autoplay 
+      muted 
+      playsinline 
+      disablePictureInPicture 
+      class="splash-video-fullscreen">
+    </video>
   </div>
 
   <!-- =====================================================================================
@@ -42,7 +49,7 @@
   <header class="app-header">
     <div class="header-top-row">
       <div class="header-brand-group">
-        <img src="./logo-anc.svg" alt="Escudo ANC-MP" class="header-logo" />
+        <img src="./icon-192.png" alt="Escudo ANC-MP" class="header-logo" />
         <div class="header-titles">
           <h1 id="header-view-title" class="header-view-title">Inicio</h1>
           <p id="header-subtitle" class="header-subtitle">
@@ -102,7 +109,7 @@
         <button type="button" class="btn-drawer-close" onclick="cerrarDrawer()">✕</button>
       </div>
       <div class="drawer-brand">
-        <img src="./logo-anc.svg" alt="ANC-MP" />
+        <img src="./icon-192.png" alt="ANC-MP" />
         <div class="drawer-panel-title">Menú y Ayuda Rápida</div>
       </div>
       <div class="drawer-user-subtitle" id="drawer-user-subtitle">
@@ -126,11 +133,12 @@
         <button type="button" class="drawer-nav-item" data-target="rendicion-viaticos" onclick="navegarVista('rendicion-viaticos')">
           📑 Rendir mis Gastos de Viaje
         </button>
+        <!-- Evaluador se incluye en el modo básico -->
+        <button type="button" class="drawer-nav-item" data-target="evaluador" onclick="navegarVista('evaluador')">
+          💡 ¿Qué Gastos Puedo Cubrir?
+        </button>
         <button type="button" class="drawer-nav-item oculto-en-basico" data-target="caja-chica" onclick="navegarVista('caja-chica')">
           🧾 Gastos Urgentes (Caja Chica)
-        </button>
-        <button type="button" class="drawer-nav-item oculto-en-basico" data-target="evaluador" onclick="navegarVista('evaluador')">
-          💡 ¿Qué Gastos Puedo Cubrir?
         </button>
         <button type="button" class="drawer-nav-item oculto-en-basico" data-target="arqueo-caja" onclick="navegarVista('arqueo-caja')">
           🔍 Cuadre y Arqueo de Caja
@@ -239,8 +247,8 @@
           <p class="card-desc">Registra compras menores urgentes, reembolsos, movilidad local para diligencias o vales provisionales</p>
         </article>
 
-        <!-- Tarjeta 4 (Rosa Coral Suave): ¿Qué Gastos Puedo Cubrir? -->
-        <article class="home-action-card card-coral oculto-en-basico" onclick="navegarVista('evaluador')">
+        <!-- Tarjeta 4 (Rosa Coral Suave): ¿Qué Gastos Puedo Cubrir? (Visible en Modo Básico) -->
+        <article class="home-action-card card-coral" onclick="navegarVista('evaluador')">
           <span class="card-badge-pill">Guía práctica</span>
           <div class="card-icon-box">💡</div>
           <h3 class="card-title">¿Qué Gastos Puedo Cubrir?</h3>

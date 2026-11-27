@@ -292,6 +292,11 @@ input[type="date"] {
   transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
+/* Botón Modo Básico siempre visible */
+#btn-toggle-modo-basico {
+  display: flex !important;
+}
+
 .btn-toggle-vista-pc:hover {
   background-color: #1E293B;
   transform: translateY(-1px);
@@ -1731,77 +1736,32 @@ div[style*="grid-template-columns"] > div {
 }
 
 /* =========================================================================================
-   8. ANIMACIÓN SPLASH SCREEN (INICIO DE LA APP)
+   8. ANIMACIÓN SPLASH SCREEN (INICIO DE LA APP - VIDEO)
    ========================================================================================= */
 #splash-screen {
   position: fixed;
   inset: 0;
-  background: var(--anc-navy); /* Fondo azul oscuro elegante */
+  background: #FFFFFF; /* Fondo BLANCO PURO para fusionarse con el video */
   z-index: 999999;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  /* El splash se desvanecerá y ocultará después de 3.5 segundos */
-  animation: fadeOutSplash 0.6s ease-in-out 3s forwards;
+  pointer-events: auto;
+  /* El "6s" representa los 6 segundos de duración del video antes de desaparecer */
+  animation: fadeOutSplash 0.5s ease-in-out 6s forwards; 
 }
 
-.splash-logo {
-  width: 220px;
-  max-width: 80%;
-  height: auto;
-  opacity: 0;
-  transform: scale(0.85);
-  animation: buildLogo 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s forwards;
-}
-
-.splash-motto {
-  margin-top: 24px;
-  font-family: 'Dancing Script', cursive;
-  font-size: 1.8rem;
-  color: #FFFFFF;
-  text-align: center;
-  padding: 0 20px;
-  opacity: 0;
-  filter: blur(5px);
-  animation: writeMotto 1.5s ease-out 1s forwards;
-}
-
-@keyframes buildLogo {
-  0% {
-    opacity: 0;
-    transform: scale(0.85) translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes writeMotto {
-  0% {
-    opacity: 0;
-    filter: blur(5px);
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
+.splash-video-fullscreen {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Asegura que el logo y texto no se corten en los bordes */
+  outline: none;
 }
 
 @keyframes fadeOutSplash {
-  0% {
-    opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
+  0% { opacity: 1; visibility: visible; pointer-events: auto; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
 }
-
 /* =========================================================================================
    9. MODO BÁSICO / AVANZADO (OCULTAMIENTO DE OPCIONES)
    ========================================================================================= */
@@ -1816,8 +1776,8 @@ body.modo-basico .oculto-en-basico {
   /* Apuntamos al contenedor padre de los botones usando :has() */
   div:has(> #btn-principal-agregar-comprobante) {
     flex-direction: column !important;
-    gap: 10px !important;
     width: 100% !important;
+    gap: 10px !important;
   }
 
   /* Ajustes específicos para los botones para que no se distorsionen */
@@ -1826,6 +1786,6 @@ body.modo-basico .oculto-en-basico {
     width: 100% !important;
     white-space: normal !important;
     height: auto !important;
-    padding: 12px !important;
+    padding: 14px 10px !important;
   }
 }
